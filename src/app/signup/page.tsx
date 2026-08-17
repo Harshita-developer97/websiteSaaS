@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -77,14 +78,41 @@ export default function SignupPage() {
     },
   });
 
+  const router = useRouter();
+
   async function onSubmit(data: SignupFormValues) {
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSubmitting(false);
-    form.reset();
-    toast.success("Account created!", {
-      description: `Welcome aboard, ${data.fullName}! Check your email to verify your account.`,
-    });
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.fullName,
+          email: data.email,
+          company: data.company,
+          password: data.password,
+        }),
+      });
+
+      const result = await res.json();
+
+      if (!res.ok) {
+        toast.error(result.error || "Registration failed");
+        return;
+      }
+
+      toast.success("Account created successfully!", {
+        description: `Welcome aboard, ${data.fullName}! Redirecting to login...`,
+      });
+
+      setTimeout(() => {
+        router.push("/login");
+      }, 1500);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (

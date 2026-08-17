@@ -1,18 +1,22 @@
-import { HomeHero } from "@/components/sections/home-hero";
-import { HomeTrust } from "@/components/sections/home-trust";
-import { HomeProblem } from "@/components/sections/home-problem";
-import { HomeSolution } from "@/components/sections/home-solution";
-import { HomeFeaturesPreview } from "@/components/sections/home-features-preview";
-import { HomeProductShowcase } from "@/components/sections/home-product-showcase";
-import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
-import { HomeSolutions } from "@/components/sections/home-solutions";
-import { HomeAutomation } from "@/components/sections/home-automation";
-import { HomeAnalytics } from "@/components/sections/home-analytics";
-import { HomeIntegrations } from "@/components/sections/home-integrations";
-import { HomeTestimonials } from "@/components/sections/home-testimonials";
-import { HomePricingPreview } from "@/components/sections/home-pricing-preview";
-import { HomeFAQ } from "@/components/sections/home-faq";
-import { HomeFinalCTA } from "@/components/sections/home-final-cta";
+"use client";
+
+import dynamic from "next/dynamic";
+
+const HomeHero = dynamic(() => import("@/components/sections/home-hero").then(m => ({ default: m.HomeHero })), { ssr: false });
+const HomeTrust = dynamic(() => import("@/components/sections/home-trust").then(m => ({ default: m.HomeTrust })), { ssr: false });
+const HomeProblem = dynamic(() => import("@/components/sections/home-problem").then(m => ({ default: m.HomeProblem })), { ssr: false });
+const HomeSolution = dynamic(() => import("@/components/sections/home-solution").then(m => ({ default: m.HomeSolution })), { ssr: false });
+const HomeFeaturesPreview = dynamic(() => import("@/components/sections/home-features-preview").then(m => ({ default: m.HomeFeaturesPreview })), { ssr: false });
+const HomeProductShowcase = dynamic(() => import("@/components/sections/home-product-showcase").then(m => ({ default: m.HomeProductShowcase })), { ssr: false });
+const HomeHowItWorks = dynamic(() => import("@/components/sections/home-how-it-works").then(m => ({ default: m.HomeHowItWorks })), { ssr: false });
+const HomeSolutions = dynamic(() => import("@/components/sections/home-solutions").then(m => ({ default: m.HomeSolutions })), { ssr: false });
+const HomeAutomation = dynamic(() => import("@/components/sections/home-automation").then(m => ({ default: m.HomeAutomation })), { ssr: false });
+const HomeAnalytics = dynamic(() => import("@/components/sections/home-analytics").then(m => ({ default: m.HomeAnalytics })), { ssr: false });
+const HomeIntegrations = dynamic(() => import("@/components/sections/home-integrations").then(m => ({ default: m.HomeIntegrations })), { ssr: false });
+const HomeTestimonials = dynamic(() => import("@/components/sections/home-testimonials").then(m => ({ default: m.HomeTestimonials })), { ssr: false });
+const HomePricingPreview = dynamic(() => import("@/components/sections/home-pricing-preview").then(m => ({ default: m.HomePricingPreview })), { ssr: false });
+const HomeFAQ = dynamic(() => import("@/components/sections/home-faq").then(m => ({ default: m.HomeFAQ })), { ssr: false });
+const HomeFinalCTA = dynamic(() => import("@/components/sections/home-final-cta").then(m => ({ default: m.HomeFinalCTA })), { ssr: false });
 
 export default function HomePage() {
   return (

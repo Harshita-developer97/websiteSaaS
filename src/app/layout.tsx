@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { getServerSession } from "next-auth";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { LayoutShell } from "@/components/layout/layout-shell";
 import { SessionProvider } from "@/components/providers/session-provider";
-import { authOptions } from "@/lib/auth";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,19 +37,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await getServerSession(authOptions);
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}
       >
-        <SessionProvider session={session}>
+        <SessionProvider>
           <LayoutShell>{children}</LayoutShell>
           <Toaster />
         </SessionProvider>
